@@ -1,8 +1,18 @@
 from typing import Annotated
 from fastapi import Depends
-from repositories import UserRepository, RefreshTokenRepository, ProductRepository, CartRepository
 
-from .session import SessionDep     
+from repositories import (
+    UserRepository,
+    RefreshTokenRepository,
+    ProductRepository,
+    CartRepository,
+    PickupRepository,
+    CourierRepository,
+    CityRepository,
+    OrderRepository,
+)
+
+from .session import SessionDep
 
 
 def get_user_repo(session: SessionDep) -> UserRepository:
@@ -27,3 +37,27 @@ def get_cart_repo(session: SessionDep) -> CartRepository:
     return CartRepository(session)
 
 CartRepositoryDep = Annotated[CartRepository, Depends(get_cart_repo)]
+
+
+def get_pickup_repo(session: SessionDep) -> PickupRepository:
+    return PickupRepository(session)
+
+PickupRepositoryDep = Annotated[PickupRepository, Depends(get_pickup_repo)]
+
+
+def get_courier_repo(session: SessionDep) -> CourierRepository:
+    return CourierRepository(session)
+
+CourierRepositoryDep = Annotated[CourierRepository, Depends(get_courier_repo)]
+
+
+def get_city_repo(session: SessionDep) -> CityRepository:
+    return CityRepository(session)
+
+CityRepositoryDep = Annotated[CityRepository, Depends(get_city_repo)]
+
+
+def get_order_repo(session: SessionDep) -> OrderRepository:
+    return OrderRepository(session)
+
+OrderRepositoryDep = Annotated[OrderRepository, Depends(get_order_repo)]

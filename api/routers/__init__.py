@@ -1,14 +1,46 @@
 from fastapi import APIRouter
-from .auth import router as auth_router
-from .profile import router as profile_router
-from .product import router as product_router
-from .admin import router as admin_router
-from .cart import router as cart_router
+
+from . import (
+    auth,
+    user,
+    product,
+    cart,
+    order,
+    courier,
+    pickup_point,
+    city,
+)
+
 
 main_router = APIRouter()
 
-main_router.include_router(auth_router, prefix='/auth')
-main_router.include_router(profile_router, prefix='/profile')
-main_router.include_router(product_router, prefix='/product')
-main_router.include_router(admin_router, prefix='/admin')
-main_router.include_router(cart_router, prefix='/cart')
+# Auth
+main_router.include_router(auth.router, prefix="/auth")
+
+# User
+main_router.include_router(user.public_router, prefix="/user")
+main_router.include_router(user.admin_router, prefix="/admin/user")
+
+# Product
+main_router.include_router(product.public_router, prefix="/product")
+main_router.include_router(product.admin_router, prefix="/admin/product")
+
+# Cart
+main_router.include_router(cart.public_router, prefix="/cart")
+main_router.include_router(cart.admin_router, prefix="/admin/cart")
+
+# Order
+main_router.include_router(order.public_router, prefix="/order")
+main_router.include_router(order.admin_router, prefix="/admin/order")
+
+# Courier
+main_router.include_router(courier.public_router, prefix="/courier")
+main_router.include_router(courier.admin_router, prefix="/admin/courier")
+
+# PickupPoint
+main_router.include_router(pickup_point.public_router, prefix="/pickup_point")
+main_router.include_router(pickup_point.admin_router, prefix="/admin/pickup_point")
+
+# City
+main_router.include_router(city.public_router, prefix="/city")
+main_router.include_router(city.admin_router, prefix="/admin/city")

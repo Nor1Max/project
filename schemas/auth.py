@@ -8,18 +8,18 @@ class CreateUserSchema(BaseModel):
     last_name: str = Field(min_length=2, max_length=50, default=None)
     email: EmailStr
     password: str
-    
-    
+
+
 class CreateUserResponseSchema(BaseModel):
+    
+    model_config = ConfigDict(from_attributes=True)
     
     id: UUID
     first_name: str
     last_name: str
     email: EmailStr
-    
-    model_config = ConfigDict(from_attributes=True)
-    
-    
+
+
 class LoginUserSchema(BaseModel):
     
     email: EmailStr

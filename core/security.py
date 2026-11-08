@@ -11,6 +11,7 @@ config = AuthXConfig(
     JWT_REFRESH_COOKIE_NAME=settings.jwt_refresh_cookie_name,
     JWT_TOKEN_LOCATION=["cookies"],
     JWT_COOKIE_CSRF_PROTECT=False,
+    JWT_COOKIE_SECURE=False,
 )
 
 security = AuthX(config=config)

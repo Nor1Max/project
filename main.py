@@ -1,7 +1,7 @@
 from fastapi import FastAPI
-from core.security import security
-from api.routers import main_router
-from api.error_handlers import register_exception_handlers
+from app.core.security import security
+from app.api.routers import main_router
+from app.api.error_handlers import register_exception_handlers
 
 
 app = FastAPI()

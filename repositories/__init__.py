@@ -6,3 +6,4 @@ from .city_repo import CityRepository
 from .courier_repo import CourierRepository
 from .pickup_point_repo import PickupRepository
 from .order_repo import OrderRepository
+from .cache_repo import CacheRepository

@@ -1,18 +1,31 @@
 from uuid import UUID
-from repositories import ProductRepository
-from schemas import CreateProductSchema, UpdateProductSchema
+from repositories import ProductRepository, CacheRepository
+from schemas import CreateProductSchema, UpdateProductSchema, ProductResponseSchema
 from core import AlreadyExistsError, NotFoundError
 from models import Product
 
 
 class ProductService:
-    def __init__(self, product_repo: ProductRepository):
+    def __init__(self, product_repo: ProductRepository, cache_repo: CacheRepository):
         self.product_repo = product_repo
+        self.cache_repo = cache_repo
+        self.cache_key = "cache:products"
 
 
     async def get_product_all(self) -> list[Product]:
-
-        return await self.product_repo.get_all()
+        
+        cached_products = await self.cache_repo.get(self.cache_key)
+        
+        if cached_products is not None:
+            return cached_products
+        
+        products_orm = await self.product_repo.get_all()
+        
+        products_for_cache = [ProductResponseSchema.model_validate(p).model_dump(mode="json") for p in products_orm]
+        
+        await self.cache_repo.set(self.cache_key, products_for_cache)
+        
+        return products_orm
     
     
     async def get_product_by_title(self, title: str):
@@ -26,6 +39,8 @@ class ProductService:
         
 
     async def create_product(self, data: CreateProductSchema) -> Product:
+        
+        await self.cache_repo.delete(self.cache_key)
 
         product = await self.product_repo.get_by_title(data.title)
 
@@ -47,6 +62,8 @@ class ProductService:
 
 
     async def update_product(self, product_id: UUID, data: UpdateProductSchema) -> Product:
+        
+        await self.cache_repo.delete(self.cache_key)
 
         product = await self.product_repo.get_by_id(product_id)
 
@@ -61,6 +78,8 @@ class ProductService:
 
 
     async def delete_product(self, product_id: UUID) -> None:
+        
+        await self.cache_repo.delete(self.cache_key)
 
         product = await self.product_repo.get_by_id(product_id)
 

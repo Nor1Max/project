@@ -21,6 +21,7 @@ from .repositories import (
     CourierRepositoryDep,
     CityRepositoryDep,
     OrderRepositoryDep,
+    CasheRepositoryDep
 )
 
 
@@ -36,8 +37,8 @@ def get_user_service(user_repo: UserRepositoryDep) -> UserService:
 UserServiceDep = Annotated[UserService, Depends(get_user_service)]
 
 
-def get_product_service(product_repo: ProductRepositoryDep) -> ProductService:
-    return ProductService(product_repo)
+def get_product_service(product_repo: ProductRepositoryDep, cache_repo: CasheRepositoryDep) -> ProductService:
+    return ProductService(product_repo, cache_repo)
 
 ProductServiceDep = Annotated[ProductService, Depends(get_product_service)]
 

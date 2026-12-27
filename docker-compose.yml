@@ -1,19 +1,31 @@
 services:
   backend:
     build: .  
+    volumes:
+      - .:/app
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload 
     ports:
       - "8000:8000"
     environment:
     - DATABASE_URL=${DATABASE_URL_DOCKER}
+    - REDIS_URL=${REDIS_URL_DOCKER}
     depends_on:
       - postgres
   postgres:
-    image: postgres:18-alpine
+    image: postgres:16-alpine
     ports:
       - "5432:5432"
     environment:
       POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"
     volumes:
-      - postgres_data:/var/lib/postgresql
+      - postgres_data:/var/lib/postgresql/data
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
 volumes:
   postgres_data:
+  redis_data:

@@ -1,5 +1,6 @@
 from typing import Annotated
 from fastapi import Depends
+from core import redis_url
 
 from repositories import (
     UserRepository,
@@ -10,6 +11,7 @@ from repositories import (
     CourierRepository,
     CityRepository,
     OrderRepository,
+    CacheRepository
 )
 
 from .session import SessionDep
@@ -61,3 +63,9 @@ def get_order_repo(session: SessionDep) -> OrderRepository:
     return OrderRepository(session)
 
 OrderRepositoryDep = Annotated[OrderRepository, Depends(get_order_repo)]
+
+
+def get_cache_repo() -> CacheRepository:
+    return CacheRepository(redis_url)
+
+CasheRepositoryDep = Annotated[CacheRepository, Depends(get_cache_repo)]

@@ -17,6 +17,7 @@ from .repositories import (
     CourierRepositoryDep,
     CityRepositoryDep,
     OrderRepositoryDep,
+    CasheRepositoryDep
 )
 
 from .services import (

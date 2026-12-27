@@ -7,6 +7,8 @@ class Settings(BaseSettings):
     )
 
     database_url: str
+    redis_url: str
+    ttl_seconds: int
     jwt_secret_key: str
     jwt_access_cookie_name: str
     jwt_refresh_cookie_name: str
